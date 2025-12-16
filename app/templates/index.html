@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>YAML → JSON</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <h2>YAML → JSON Converter</h2>
+  <label for="yamlInput">YAML</label>
+  <textarea id="yamlInput" placeholder="Enter YAML..."></textarea>
+  <button onclick="convertYAML()">Convert</button>
+  <h3>Result:</h3>
+  <pre id="output"></pre>
+  <script>
+    async function convertYAML() {
+      const yamlText = document.getElementById("yamlInput").value;
+      const response = await fetch("/convert", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ yaml_text: yamlText })
+      });
+      const data = await response.json();
+      document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+    }
+  </script>
+</body>
+</html>

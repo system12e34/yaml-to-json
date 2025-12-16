@@ -1,0 +1,12 @@
+venv/
+.venv/
+env/
+ENV/
+*.log
+logs/
+uvicorn.log
+.idea/
+*.iml
+.pytest_cache/
+.coverage
+htmlcov/
